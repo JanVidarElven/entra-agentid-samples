@@ -6,8 +6,8 @@ ENV OLLAMA_HOST=0.0.0.0:11434
 # This takes 1-5 minutes depending on model size.
 RUN ollama serve & \
     sleep 5 && \
-    ollama pull qwen2.5:3b && \
-    pkill ollama || true
-
-EXPOSE 11434
+    ollama pull qwen2.5:1.5b && \
+    pkill ollama
 ENTRYPOINT ["ollama", "serve"]
+
+

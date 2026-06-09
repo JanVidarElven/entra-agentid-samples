@@ -199,15 +199,15 @@ Run this block once at the start of your shell. Every subsequent command referen
 
 ```bash
 # Azure identity
-export TENANT_ID="<your-tenant-id>"
-export SUBSCRIPTION_ID="<your-subscription-id>"
-export RG="rg-agent-id-dev"
-export LOCATION="eastus2"
-export ACR_NAME="agentiddev$(openssl rand -hex 3)"   # must be globally unique
-export APP_NAME="agent-id-dev-$(openssl rand -hex 3)" # must be globally unique
+export TENANT_ID="104742fb-6225-439f-9540-60da5f0317dc"
+export SUBSCRIPTION_ID="b1193530-4663-4bc7-90de-1d0d44576ba7"
+export RG="rg-elven-entraidagents-aca-dev-eluk26"
+export LOCATION="norwayeast"
+export ACR_NAME="acragentiddeveluk26"   # $(openssl rand -hex 3) must be globally unique
+export APP_NAME="agent-id-dev-eluk26" # $(openssl rand -hex 3) must be globally unique
 
 # SKU decisions (see §2.5 — confirm each one)
-export ACR_SKU="Basic"                     # Basic | Standard | Premium
+export ACR_SKU="Standard"                     # Basic | Standard | Premium
 export ACA_WORKLOAD_PROFILE="Consumption"  # Consumption | Dedicated-D4 | ...
 export LOGS_DESTINATION="log-analytics"    # none | log-analytics | azure-monitor
 export LOG_ANALYTICS_WORKSPACE_ID=""       # leave blank to auto-create
@@ -253,8 +253,8 @@ Write-Host \"AGENT_CLIENT_ID=\$(\$r.Agent.AgentIdentityAppId)\"
 ```
 
 ```bash
-export BLUEPRINT_APP_ID="<from-output>"
-export AGENT_CLIENT_ID="<from-output>"
+export BLUEPRINT_APP_ID="49cc155f-4d4f-4720-8623-3725cfd8bb3b"
+export AGENT_CLIENT_ID="77e05a1c-63e8-4364-8e64-be17fe866f5c"
 ```
 
 ### 5.2 Register the Client SPA app
@@ -345,8 +345,8 @@ az containerapp create "${CREATE_ARGS[@]}" \
 ```
 
 ```bash
-export APP_FQDN="<fqdn-from-output>"
-export MI_OBJECT_ID="<mi-from-output>"
+export APP_FQDN="https://agent-id-dev-eluk26.thankfulmeadow-676fc71e.norwayeast.azurecontainerapps.io"
+export MI_OBJECT_ID="34f7dcbc-72f5-48a6-b3fc-19b8a928c9d0"
 ```
 
 ### 6.3 Grant `AcrPull` to the managed identity
